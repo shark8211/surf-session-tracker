@@ -53,6 +53,21 @@ export default function SurfSessionTracker() {
     return counts
   }, {})
   const favoriteSpot = Object.entries(spotCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || ''
+  const monthlyActivity = Array.from({ length: 6 }, (_, index) => {
+    const monthDate = new Date()
+    monthDate.setDate(1)
+    monthDate.setHours(0, 0, 0, 0)
+    monthDate.setMonth(monthDate.getMonth() - (5 - index))
+    const key = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`
+    const monthSessions = sessions.filter(session => session.date?.slice(0, 7) === key)
+    return {
+      key,
+      label: new Intl.DateTimeFormat(lang, { month: 'short' }).format(monthDate),
+      count: monthSessions.length,
+      hours: monthSessions.reduce((sum, session) => sum + (Number(session.duration) || 0), 0),
+    }
+  })
+  const maxMonthlySessions = Math.max(1, ...monthlyActivity.map(month => month.count))
 
   useEffect(() => {
     window.localStorage.setItem('surfSessions', JSON.stringify(sessions))
@@ -164,6 +179,31 @@ export default function SurfSessionTracker() {
           <div className="stat-icon"><MapPinned size={19} /></div>
           <div><span>{t('favoriteSpot')}</span><strong className="favorite-spot-name">{favoriteSpot || '—'}</strong></div>
         </article>
+      </section>
+
+      <section className="panel monthly-panel">
+        <div className="section-heading">
+          <div><p className="eyebrow">{t('progress')}</p><h2>{t('monthlyProgress')}</h2></div>
+        </div>
+        <div className="monthly-chart" role="list" aria-label={t('monthlyProgress')}>
+          {monthlyActivity.map(month => (
+            <div className="month-column" role="listitem" key={month.key}>
+              <div className="month-values">
+                <strong>{month.count}</strong>
+                <span>{month.hours.toFixed(1)} {t('hoursUnit')}</span>
+              </div>
+              <div className="month-bar-track">
+                <div
+                  className="month-bar"
+                  style={{ height: month.count === 0 ? '4px' : `${Math.max(8, (month.count / maxMonthlySessions) * 100)}%` }}
+                  title={t('monthlySessionsCount', { count: month.count })}
+                />
+              </div>
+              <span className="month-label">{month.label}</span>
+            </div>
+          ))}
+        </div>
+        <p className="chart-legend">{t('monthlyChartHint')}</p>
       </section>
 
       <section className="panel form-panel">
