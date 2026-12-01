@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import SurfMap from './SurfMap'
 import { Activity, CalendarDays, Clock3, Download, Globe2, MapPin, Trash2, Waves, Wind, Plus, Pencil, Save, X, Trophy, MapPinned } from 'lucide-react'
 
 type Session = {
@@ -217,6 +218,8 @@ export default function SurfSessionTracker() {
         </div>
         <p className="chart-legend">{t('monthlyChartHint')}</p>
       </section>
+
+      <SurfMap />
 
       <section className="panel form-panel">
         <div className="section-heading">
