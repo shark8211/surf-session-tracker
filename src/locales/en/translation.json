@@ -34,5 +34,13 @@
   "progress": "YOUR PROGRESS",
   "monthlyProgress": "Last 6 months",
   "monthlySessionsCount": "{{count}} sessions",
-  "monthlyChartHint": "Bars show sessions per month; hours are shown above each bar."
+  "monthlyChartHint": "Bars show sessions per month; hours are shown above each bar.",
+  "searchSessions": "Search sessions",
+  "searchPlaceholder": "Search by surf spot or notes",
+  "filterMonth": "Filter by month",
+  "allMonths": "All months",
+  "sortByDate": "Sort by date",
+  "newestFirst": "Newest first",
+  "oldestFirst": "Oldest first",
+  "noMatchingSessions": "No sessions match your search or filters."
 }
