@@ -42,5 +42,19 @@
   "sortByDate": "Trier par date",
   "newestFirst": "Les plus récentes",
   "oldestFirst": "Les plus anciennes",
-  "noMatchingSessions": "Aucune session ne correspond à votre recherche ou à vos filtres."
+  "noMatchingSessions": "Aucune session ne correspond à votre recherche ou à vos filtres.",
+  "globalSurf": "EXPLOREZ L’OCÉAN",
+  "surfMapTitle": "Carte mondiale des spots de surf",
+  "searchSurfSpots": "Rechercher un spot ou un pays",
+  "useMyLocation": "Utiliser ma position",
+  "gpsUnavailable": "La géolocalisation n’est pas prise en charge par ce navigateur.",
+  "gpsLocating": "Recherche de votre position…",
+  "yourLocation": "Vous êtes ici",
+  "gpsSuccess": "Votre position apparaît sur la carte.",
+  "gpsDenied": "Accès à la position refusé ou indisponible. Vérifiez les autorisations du navigateur.",
+  "mapLoadError": "La carte n’a pas pu se charger. Vérifiez Internet et actualisez la page.",
+  "mapLoading": "Chargement de la carte interactive…",
+  "surfSpotsList": "Spots de surf",
+  "noSpotsFound": "Aucun spot ne correspond à votre recherche.",
+  "mapDataNote": "Répertoire initial de spots sélectionnés dans le monde. Tuiles © OpenStreetMap. Coordonnées approximatives ; d’autres spots seront ajoutés."
 }
