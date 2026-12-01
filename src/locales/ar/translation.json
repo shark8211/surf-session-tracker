@@ -34,5 +34,13 @@
   "progress": "تطور مستواك",
   "monthlyProgress": "نشاط آخر 6 أشهر",
   "monthlySessionsCount": "{{count}} جلسة",
-  "monthlyChartHint": "الأعمدة تمثل عدد الجلسات شهرياً، والساعات تظهر فوق كل عمود."
+  "monthlyChartHint": "الأعمدة تمثل عدد الجلسات شهرياً، والساعات تظهر فوق كل عمود.",
+  "searchSessions": "البحث في الجلسات",
+  "searchPlaceholder": "ابحث باسم الموقع أو الملاحظات",
+  "filterMonth": "التصفية حسب الشهر",
+  "allMonths": "كل الأشهر",
+  "sortByDate": "ترتيب حسب التاريخ",
+  "newestFirst": "الأحدث أولاً",
+  "oldestFirst": "الأقدم أولاً",
+  "noMatchingSessions": "لا توجد جلسات تطابق البحث أو خيارات التصفية."
 }
