@@ -30,5 +30,9 @@
   "cancelEdit": "Annuler",
   "edit": "Modifier la session",
   "longestSession": "Session la plus longue",
-  "favoriteSpot": "Spot le plus fréquenté"
+  "favoriteSpot": "Spot le plus fréquenté",
+  "progress": "VOTRE PROGRESSION",
+  "monthlyProgress": "Les 6 derniers mois",
+  "monthlySessionsCount": "{{count}} sessions",
+  "monthlyChartHint": "Les barres indiquent les sessions par mois ; les heures sont affichées au-dessus."
 }
