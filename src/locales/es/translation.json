@@ -42,5 +42,19 @@
   "sortByDate": "Ordenar por fecha",
   "newestFirst": "Más recientes primero",
   "oldestFirst": "Más antiguas primero",
-  "noMatchingSessions": "Ninguna sesión coincide con la búsqueda o los filtros."
+  "noMatchingSessions": "Ninguna sesión coincide con la búsqueda o los filtros.",
+  "globalSurf": "EXPLORA EL OCÉANO",
+  "surfMapTitle": "Mapa mundial de spots de surf",
+  "searchSurfSpots": "Buscar spots o países",
+  "useMyLocation": "Usar mi ubicación",
+  "gpsUnavailable": "Este navegador no admite geolocalización.",
+  "gpsLocating": "Buscando tu ubicación…",
+  "yourLocation": "Estás aquí",
+  "gpsSuccess": "Tu ubicación aparece en el mapa.",
+  "gpsDenied": "Se denegó el acceso a la ubicación o no está disponible. Comprueba los permisos del navegador.",
+  "mapLoadError": "No se pudo cargar el mapa. Comprueba Internet y actualiza la página.",
+  "mapLoading": "Cargando mapa interactivo…",
+  "surfSpotsList": "Spots de surf",
+  "noSpotsFound": "No hay spots que coincidan con tu búsqueda.",
+  "mapDataNote": "Directorio inicial de spots seleccionados en todo el mundo. Mapa © OpenStreetMap. Coordenadas aproximadas; añadiremos más lugares."
 }
