@@ -45,6 +45,9 @@ export default function SurfSessionTracker() {
   const [formData, setFormData] = useState<SessionForm>(emptyForm)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [lang, setLang] = useState(i18n.resolvedLanguage || i18n.language || 'en')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedMonth, setSelectedMonth] = useState('all')
+  const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest')
   const totalHours = sessions.reduce((total, session) => total + (Number(session.duration) || 0), 0)
   const longestSession = sessions.reduce((longest, session) => Math.max(longest, Number(session.duration) || 0), 0)
   const spotCounts = sessions.reduce<Record<string, number>>((counts, session) => {
@@ -68,6 +71,15 @@ export default function SurfSessionTracker() {
     }
   })
   const maxMonthlySessions = Math.max(1, ...monthlyActivity.map(month => month.count))
+  const availableMonths = Array.from(new Set(sessions.map(session => session.date?.slice(0, 7)).filter((month): month is string => Boolean(month))))
+    .sort((a, b) => b.localeCompare(a))
+  const visibleSessions = sessions
+    .filter(session => selectedMonth === 'all' || session.date?.slice(0, 7) === selectedMonth)
+    .filter(session => {
+      const query = searchTerm.trim().toLocaleLowerCase()
+      return !query || `${session.location} ${session.notes || ''}`.toLocaleLowerCase().includes(query)
+    })
+    .sort((a, b) => sortOrder === 'newest' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date))
 
   useEffect(() => {
     window.localStorage.setItem('surfSessions', JSON.stringify(sessions))
@@ -252,14 +264,40 @@ export default function SurfSessionTracker() {
             <Download size={17} /> {t('exportCSV')}
           </button>
         </div>
+        {sessions.length > 0 && (
+          <div className="session-filters">
+            <label className="filter-search">
+              <span>{t('searchSessions')}</span>
+              <input type="search" value={searchTerm} onChange={event => setSearchTerm(event.target.value)} placeholder={t('searchPlaceholder')} />
+            </label>
+            <label className="filter-select">
+              <span>{t('filterMonth')}</span>
+              <select value={selectedMonth} onChange={event => setSelectedMonth(event.target.value)}>
+                <option value="all">{t('allMonths')}</option>
+                {availableMonths.map(month => (
+                  <option key={month} value={month}>{new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`))}</option>
+                ))}
+              </select>
+            </label>
+            <label className="filter-select">
+              <span>{t('sortByDate')}</span>
+              <select value={sortOrder} onChange={event => setSortOrder(event.target.value as 'newest' | 'oldest')}>
+                <option value="newest">{t('newestFirst')}</option>
+                <option value="oldest">{t('oldestFirst')}</option>
+              </select>
+            </label>
+          </div>
+        )}
         {sessions.length === 0 ? (
           <div className="empty-state">
             <div className="empty-icon"><Waves size={28} /></div>
             <p>{t('emptyTitle')}</p><span>{t('emptySubtitle')}</span>
           </div>
+        ) : visibleSessions.length === 0 ? (
+          <div className="empty-state filter-empty"><p>{t('noMatchingSessions')}</p></div>
         ) : (
           <div className="session-list">
-            {sessions.map(session => (
+            {visibleSessions.map(session => (
               <article className="session-item" key={session.id}>
                 <div className="session-main">
                   <div className="session-title-row"><h3>{session.location}</h3><span className="session-date">{session.date}</span></div>
