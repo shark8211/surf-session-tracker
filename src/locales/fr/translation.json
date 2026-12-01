@@ -34,5 +34,13 @@
   "progress": "VOTRE PROGRESSION",
   "monthlyProgress": "Les 6 derniers mois",
   "monthlySessionsCount": "{{count}} sessions",
-  "monthlyChartHint": "Les barres indiquent les sessions par mois ; les heures sont affichées au-dessus."
+  "monthlyChartHint": "Les barres indiquent les sessions par mois ; les heures sont affichées au-dessus.",
+  "searchSessions": "Rechercher des sessions",
+  "searchPlaceholder": "Rechercher par spot ou notes",
+  "filterMonth": "Filtrer par mois",
+  "allMonths": "Tous les mois",
+  "sortByDate": "Trier par date",
+  "newestFirst": "Les plus récentes",
+  "oldestFirst": "Les plus anciennes",
+  "noMatchingSessions": "Aucune session ne correspond à votre recherche ou à vos filtres."
 }
