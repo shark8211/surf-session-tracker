@@ -42,5 +42,19 @@
   "sortByDate": "Ordenar por data",
   "newestFirst": "Mais recentes primeiro",
   "oldestFirst": "Mais antigas primeiro",
-  "noMatchingSessions": "Nenhuma sessão corresponde à pesquisa ou aos filtros."
+  "noMatchingSessions": "Nenhuma sessão corresponde à pesquisa ou aos filtros.",
+  "globalSurf": "EXPLORE O OCEANO",
+  "surfMapTitle": "Mapa mundial de picos de surf",
+  "searchSurfSpots": "Pesquisar picos ou países",
+  "useMyLocation": "Usar minha localização",
+  "gpsUnavailable": "Este navegador não suporta geolocalização.",
+  "gpsLocating": "A localizar a sua posição…",
+  "yourLocation": "Está aqui",
+  "gpsSuccess": "A sua localização aparece no mapa.",
+  "gpsDenied": "O acesso à localização foi recusado ou está indisponível. Verifique as permissões do navegador.",
+  "mapLoadError": "Não foi possível carregar o mapa. Verifique a Internet e atualize a página.",
+  "mapLoading": "A carregar o mapa interativo…",
+  "surfSpotsList": "Picos de surf",
+  "noSpotsFound": "Nenhum pico corresponde à sua pesquisa.",
+  "mapDataNote": "Diretório inicial de picos selecionados em todo o mundo. Mapa © OpenStreetMap. Coordenadas aproximadas; mais locais serão adicionados."
 }
